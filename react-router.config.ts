@@ -2,7 +2,6 @@ import type { Config } from "@react-router/dev/config";
 
 export default {
   appDirectory: "src",
-  subResourceIntegrity: true,
   ssr: true,
   future: {
     unstable_optimizeDeps: true,
