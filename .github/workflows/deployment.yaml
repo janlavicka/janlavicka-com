@@ -40,7 +40,7 @@ jobs:
         run: npm run build
 
       - name: Upload client source maps
-        uses: PostHog/upload-source-maps@v2
+        uses: PostHog/upload-source-maps@v3
         with:
           directory: build/client/assets
           project-id: 124032
@@ -51,7 +51,7 @@ jobs:
           delete-after-upload: true
 
       - name: Upload server source maps
-        uses: PostHog/upload-source-maps@v2
+        uses: PostHog/upload-source-maps@v3
         with:
           directory: build/server
           project-id: 124032
