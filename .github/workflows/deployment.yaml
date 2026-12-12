@@ -5,6 +5,9 @@ on:
 
 jobs:
   deploy:
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -43,8 +46,8 @@ jobs:
         uses: PostHog/upload-source-maps@v3
         with:
           directory: build/client/assets
+          hog-version: 1
           project-id: 124032
-          api-key: ${{ secrets.POSTHOG_API_KEY }}
           host: https://eu.posthog.com
           release-name: janlavicka-com
           release-version: ${{ github.sha }}
@@ -54,8 +57,8 @@ jobs:
         uses: PostHog/upload-source-maps@v3
         with:
           directory: build/server
+          hog-version: 1
           project-id: 124032
-          api-key: ${{ secrets.POSTHOG_API_KEY }}
           host: https://eu.posthog.com
           release-name: janlavicka-com
           release-version: ${{ github.sha }}
