@@ -46,7 +46,9 @@ jobs:
         uses: PostHog/upload-source-maps@v3
         with:
           directory: build/client/assets
-          hog-version: 1
+          # Pinned: the hog latest-manifest advertises 1.3.0 but PostHog/posthog
+          # has no hog/v1.3.0 GitHub release, so `hog-version: 1` 404s on SHA256SUMS.
+          hog-version: 1.2.1
           project-id: 124032
           host: https://eu.posthog.com
           release-name: janlavicka-com
@@ -57,7 +59,8 @@ jobs:
         uses: PostHog/upload-source-maps@v3
         with:
           directory: build/server
-          hog-version: 1
+          # Pinned: same as above, `hog-version: 1` resolves to a missing 1.3.0 release.
+          hog-version: 1.2.1
           project-id: 124032
           host: https://eu.posthog.com
           release-name: janlavicka-com
