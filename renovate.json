@@ -1,6 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended", "group:monorepos"],
+  "constraints": {
+    "npm": "<12"
+  },
   "labels": ["dependencies"],
   "minimumReleaseAge": "7 days",
   "automerge": false,
