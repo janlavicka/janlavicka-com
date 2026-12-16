@@ -1,6 +1,6 @@
 ---
 title: "I Let a Bot Update My Dependencies Every Night"
-description: "Swap Dependabot for Renovate with a scheduled workflow and a personal token."
+description: "Self-host Renovate on GitHub Actions to update npm, Docker, and GitHub Actions dependencies nightly, with grouped pull requests and lock file maintenance."
 created: "2025-08-25"
 ---
 

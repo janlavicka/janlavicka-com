@@ -1,6 +1,6 @@
 ---
 title: "Self-Host Your Own Heroku With Dokku"
-description: "UX of Heroku application deployment for a better price."
+description: "Run Heroku-style git-push deploys on your own VPS with Dokku. Set up apps, addons, plugins, and SSL for a fraction of Heroku's monthly price."
 created: "2021-06-05"
 ---
 

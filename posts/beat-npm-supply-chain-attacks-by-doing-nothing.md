@@ -1,6 +1,6 @@
 ---
 title: "Beat NPM Supply Chain Attacks by Doing Nothing"
-description: "Delay installing fresh packages to dodge supply chain attacks."
+description: "Set a seven-day cooldown for new npm releases in .npmrc and Renovate to give maintainers time to spot malicious packages before you install them."
 created: "2026-05-22"
 ---
 
