@@ -60,7 +60,9 @@ Finally, `renovate.json` ties it together:
   "extends": ["config:recommended", "group:monorepos"],
   "labels": ["dependencies"],
   "automerge": false,
-  "dependencyDashboard": false,
+  "dependencyDashboard": {
+    "enabled": false
+  },
   "lockFileMaintenance": {
     "enabled": true
   },

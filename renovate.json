@@ -1,15 +1,14 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended", "group:monorepos"],
-  "constraints": {
-    "npm": "<12"
-  },
   "labels": ["dependencies"],
   "minimumReleaseAge": "7 days",
   "automerge": false,
   "prConcurrentLimit": 0,
   "prHourlyLimit": 0,
-  "dependencyDashboard": false,
+  "dependencyDashboard": {
+    "enabled": false
+  },
   "lockFileMaintenance": {
     "enabled": true
   },
