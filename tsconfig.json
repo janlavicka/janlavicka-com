@@ -22,9 +22,9 @@
     "declarations.d.ts",
     "playwright.config.ts",
     "react-router.config.ts",
-    "worker-configuration.d.ts",
     "test",
-    "src"
+    "src",
+    ".cloudflare/types"
   ],
   "exclude": ["node_modules", "build"]
 }

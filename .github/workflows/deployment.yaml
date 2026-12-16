@@ -30,22 +30,13 @@ jobs:
         if: steps.cache.outputs.cache-hit != 'true'
         run: npm ci
 
-      - name: Export build variables
-        run: |
-          node -e '
-            const vars = require("./wrangler.json").vars ?? {};
-            for (const [key, value] of Object.entries(vars)) {
-              if (key.startsWith("VITE_")) console.log(key + "=" + value);
-            }
-          ' >> "$GITHUB_ENV"
-
       - name: Build
         run: npm run build
 
       - name: Upload client source maps
         uses: PostHog/upload-source-maps@v3
         with:
-          directory: build/client/assets
+          directory: .cloudflare/output/v1/workers/default/assets
           hog-version: 1.2.1
           project-id: 124032
           host: https://eu.posthog.com
@@ -56,7 +47,7 @@ jobs:
       - name: Upload server source maps
         uses: PostHog/upload-source-maps@v3
         with:
-          directory: build/server
+          directory: .cloudflare/output/v1/workers/default/bundle
           hog-version: 1.2.1
           project-id: 124032
           host: https://eu.posthog.com
@@ -67,4 +58,5 @@ jobs:
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: npx wrangler deploy
+          CF_SEND_TELEMETRY: "false"
+        run: npx cf deploy --prebuilt

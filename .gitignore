@@ -12,9 +12,6 @@ node_modules
 # localflare
 .localflare
 
-# cloudflare
-worker-configuration.d.ts
-
 # outputs
 build
 temp
@@ -26,3 +23,8 @@ playwright-report
 
 # env variables
 .env
+
+.dev.vars*
+!.dev.vars.example
+!.env.example
+.cloudflare/
