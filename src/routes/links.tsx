@@ -1,5 +1,5 @@
 import type { BreadcrumbList, WebPage, WithContext } from "schema-dts";
-import { Item, Layout, List, Text } from "@/components";
+import { Item, Layout, Text } from "@/components";
 import { PageContext } from "@/contexts";
 import { jsonLd } from "@/utils";
 
@@ -8,7 +8,8 @@ export function meta() {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: "Links",
-    description: "Curated articles, books, podcasts, and resources Jan Lavička found useful.",
+    description:
+      "Curated articles, books, podcasts, and resources Jan Lavička keeps coming back to, mostly about building software and running a business.",
     url: `${import.meta.env.VITE_APP_URL}/links`,
   };
 
@@ -45,7 +46,8 @@ export function meta() {
     },
     {
       name: "description",
-      content: "Jan Lavička's personal website. I'm a creator, full-stack software developer, and indie hacker.",
+      content:
+        "Curated articles, books, podcasts, and resources Jan Lavička keeps coming back to, mostly about building software and running a business.",
     },
 
     // Open Graph
@@ -71,7 +73,8 @@ export function meta() {
     },
     {
       property: "og:description",
-      content: "Jan Lavička's personal website. I'm a creator, full-stack software developer, and indie hacker.",
+      content:
+        "Curated articles, books, podcasts, and resources Jan Lavička keeps coming back to, mostly about building software and running a business.",
     },
     {
       property: "og:image",
@@ -93,7 +96,8 @@ export function meta() {
     },
     {
       name: "twitter:description",
-      content: "Jan Lavička's personal website. I'm a creator, full-stack software developer, and indie hacker.",
+      content:
+        "Curated articles, books, podcasts, and resources Jan Lavička keeps coming back to, mostly about building software and running a business.",
     },
     {
       name: "twitter:image",
@@ -109,243 +113,138 @@ export function meta() {
 export default function Page() {
   return (
     <PageContext.Provider value={{ fileName: "src/routes/links.tsx", isError: false }}>
-      <Layout>
-        <div className="space-y-6 md:space-y-8">
-          <h1 className="text-2xl font-bold md:text-3xl">Links</h1>
-
-          <div className="mb-8">
-            <Text>
-              <p>
-                This is a list of articles, books, podcasts, and other content that I found useful. Generally things
-                worth sharing.
-              </p>
-            </Text>
-          </div>
-
-          <h2 className="text-lg font-bold text-neutral-900">Posts</h2>
-
-          <List>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="http://www.paulgraham.com/makersschedule.html"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Maker&apos;s Schedule, Manager&apos;s Schedule
-                </a>
-              </p>
-              <p className="leading-normal">By Paul Graham</p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://m.signalvnoise.com/its-always-your-fault/"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  It’s always your fault
-                </a>
-              </p>
-              <p className="leading-normal">By David Heinemeier Hansson</p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://m.signalvnoise.com/ive-never-had-a-goal/"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  I’ve never had a goal
-                </a>
-              </p>
-              <p className="leading-normal">By Jason Fried</p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="http://paulgraham.com/ds.html"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Do Things that Don&apos;t Scale
-                </a>
-              </p>
-              <p className="leading-normal">By Paul Graham</p>
-            </Item>
-          </List>
-
-          <h2 className="text-lg font-bold text-neutral-900">Podcasts</h2>
-
-          <List>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://www.indiehackers.com/podcasts"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Indie Hackers
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://thehustle.co/my-first-million-podcast/"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  My First Million
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://productjourney.fm"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Product Jurney
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a href="https://frontendfirst.fm" className="font-bold underline text-neutral-900 hover:text-blue-500">
-                  Frontend First
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://fullstackradio.com"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Full Stack Radio
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://www.dancarlin.com/hardcore-history-series"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Hardcore History
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://www.startupsfortherestofus.com"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Startups For the Rest Of Us
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://open.spotify.com/show/5SSYyVWm0FaY8as96gE3EM"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  The Chernobyl Podcast
-                </a>
-              </p>
-            </Item>
-          </List>
-
-          <h2 className="mb-4 text-lg font-bold text-neutral-900">Books</h2>
-
-          <List>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://basecamp.com/books/remote"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  REMOTE: Office Not Required
-                </a>
-              </p>
-              <p className="leading-normal">By Jason Fried and David Heinemeier Hansson</p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://www.priceintelligently.com/developing-your-saas-pricing-strategy"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  The Anatomy of SaaS Pricing Strategy
-                </a>
-              </p>
-              <p className="leading-normal">By Price Intelligently</p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://basecamp.com/books/calme"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  It Doesn&apos;t Have to Be Crazy at Work
-                </a>
-              </p>
-              <p className="leading-normal">By Jason Fried and David Heinemeier Hansson</p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://www.amazon.com/dp/B01CYKUC9C"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Deep Work
-                </a>
-              </p>
-              <p className="leading-normal">By Cal Newport</p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://www.amazon.com/dp/B00SHL3V8M"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Getting Things Done
-                </a>
-              </p>
-              <p className="leading-normal">By David Allen</p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://www.amazon.com/dp/0374533555"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Thinking, Fast and Slow
-                </a>
-              </p>
-              <p className="leading-normal">By Daniel Kahneman</p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://basecamp.com/books/getting-real"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Getting Real
-                </a>
-              </p>
-              <p className="leading-normal">By Basecamp</p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://basecamp.com/books/rework"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Rework
-                </a>
-              </p>
-              <p className="leading-normal">By Jason Fried and David Heinemeier Hansson</p>
-            </Item>
-          </List>
-        </div>
+      <Layout className="flex-col space-y-6 md:space-y-8">
+        <h1 className="text-2xl font-bold md:text-3xl">Links</h1>
+        <Text>
+          <p>Things I’ve bookmarked and keep recommending to friends.</p>
+        </Text>
+        <section>
+          <h2 className="mb-2 text-lg font-bold">Posts</h2>
+          <ul>
+            <Item
+              href="http://www.paulgraham.com/makersschedule.html?ref=janlavicka.com"
+              title="Maker's Schedule, Manager's Schedule"
+              description="Paul Graham"
+              icon="/images/links/paulgraham.png"
+            />
+            <Item
+              href="https://m.signalvnoise.com/its-always-your-fault/?ref=janlavicka.com"
+              title="It’s always your fault"
+              description="David Heinemeier Hansson"
+              icon="/images/links/signalvnoise.png"
+            />
+            <Item
+              href="https://m.signalvnoise.com/ive-never-had-a-goal/?ref=janlavicka.com"
+              title="I’ve never had a goal"
+              description="Jason Fried"
+              icon="/images/links/signalvnoise.png"
+            />
+            <Item
+              href="http://paulgraham.com/ds.html?ref=janlavicka.com"
+              title="Do Things that Don't Scale"
+              description="Paul Graham"
+              icon="/images/links/paulgraham.png"
+            />
+          </ul>
+        </section>
+        <section>
+          <h2 className="mb-2 text-lg font-bold">Podcasts</h2>
+          <ul>
+            <Item
+              href="https://www.indiehackers.com/podcasts?ref=janlavicka.com"
+              title="Indie Hackers"
+              icon="/images/links/indie-hackers.png"
+            />
+            <Item
+              href="https://thehustle.co/my-first-million-podcast/?ref=janlavicka.com"
+              title="My First Million"
+              icon="/images/links/my-first-million.png"
+            />
+            <Item
+              href="https://podcasts.apple.com/us/podcast/product-journey/id1477619025?ref=janlavicka.com"
+              title="Product Journey"
+              icon="/images/links/product-journey.png"
+            />
+            <Item
+              href="https://frontendfirst.fm?ref=janlavicka.com"
+              title="Frontend First"
+              icon="/images/links/frontend-first.png"
+            />
+            <Item
+              href="https://fullstackradio.com?ref=janlavicka.com"
+              title="Full Stack Radio"
+              icon="/images/links/full-stack-radio.png"
+            />
+            <Item
+              href="https://www.dancarlin.com/hardcore-history-series?ref=janlavicka.com"
+              title="Hardcore History"
+              icon="/images/links/hardcore-history.png"
+            />
+            <Item
+              href="https://www.startupsfortherestofus.com?ref=janlavicka.com"
+              title="Startups For the Rest Of Us"
+              icon="/images/links/startups-for-the-rest-of-us.png"
+            />
+            <Item
+              href="https://open.spotify.com/show/5SSYyVWm0FaY8as96gE3EM?ref=janlavicka.com"
+              title="The Chernobyl Podcast"
+              icon="/images/links/chernobyl-podcast.png"
+            />
+          </ul>
+        </section>
+        <section>
+          <h2 className="mb-2 text-lg font-bold">Books</h2>
+          <ul>
+            <Item
+              href="https://basecamp.com/books/remote?ref=janlavicka.com"
+              title="REMOTE: Office Not Required"
+              description="Jason Fried and David Heinemeier Hansson"
+              icon="/images/sites/basecamp.png"
+            />
+            <Item
+              href="https://sbigrowth.com/hubfs/PI-Anatomy-of-SaaS-Pricing-Strategy.pdf?ref=janlavicka.com"
+              title="The Anatomy of SaaS Pricing Strategy"
+              description="Price Intelligently"
+              icon="/images/sites/sbigrowth.png"
+            />
+            <Item
+              href="https://basecamp.com/books/calme?ref=janlavicka.com"
+              title="It Doesn't Have to Be Crazy at Work"
+              description="Jason Fried and David Heinemeier Hansson"
+              icon="/images/sites/basecamp.png"
+            />
+            <Item
+              href="https://www.amazon.com/dp/B01CYKUC9C?ref=janlavicka.com"
+              title="Deep Work"
+              description="Cal Newport"
+              icon="/images/sites/amazon.png"
+            />
+            <Item
+              href="https://www.amazon.com/dp/B00SHL3V8M?ref=janlavicka.com"
+              title="Getting Things Done"
+              description="David Allen"
+              icon="/images/sites/amazon.png"
+            />
+            <Item
+              href="https://www.amazon.com/dp/0374533555?ref=janlavicka.com"
+              title="Thinking, Fast and Slow"
+              description="Daniel Kahneman"
+              icon="/images/sites/amazon.png"
+            />
+            <Item
+              href="https://basecamp.com/books/getting-real?ref=janlavicka.com"
+              title="Getting Real"
+              description="Basecamp"
+              icon="/images/sites/basecamp.png"
+            />
+            <Item
+              href="https://basecamp.com/books/rework?ref=janlavicka.com"
+              title="Rework"
+              description="Jason Fried and David Heinemeier Hansson"
+              icon="/images/sites/basecamp.png"
+            />
+          </ul>
+        </section>
       </Layout>
     </PageContext.Provider>
   );

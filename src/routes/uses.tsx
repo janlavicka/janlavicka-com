@@ -1,5 +1,5 @@
 import type { BreadcrumbList, WebPage, WithContext } from "schema-dts";
-import { Item, Layout, List, Text } from "@/components";
+import { Item, Layout, Text } from "@/components";
 import { PageContext } from "@/contexts";
 import { jsonLd } from "@/utils";
 
@@ -8,7 +8,7 @@ export function meta() {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: "Uses",
-    description: "Tools and apps Jan Lavička uses for software development.",
+    description: "A look at Jan Lavička’s everyday setup and the tools he uses day to day.",
     url: `${import.meta.env.VITE_APP_URL}/uses`,
   };
 
@@ -41,11 +41,11 @@ export function meta() {
       content: "index, follow",
     },
     {
-      title: "Uses • Jan Lavička",
+      title: "Things I Use Day to Day • Jan Lavička",
     },
     {
       name: "description",
-      content: "Jan Lavička's personal website. I'm a creator, full-stack software developer, and indie hacker.",
+      content: "A look at Jan Lavička’s everyday setup and the tools he uses day to day.",
     },
 
     // Open Graph
@@ -67,11 +67,11 @@ export function meta() {
     },
     {
       property: "og:title",
-      content: "Uses",
+      content: "Things I Use Day to Day",
     },
     {
       property: "og:description",
-      content: "Jan Lavička's personal website. I'm a creator, full-stack software developer, and indie hacker.",
+      content: "A look at Jan Lavička’s everyday setup and the tools he uses day to day.",
     },
     {
       property: "og:image",
@@ -89,11 +89,11 @@ export function meta() {
     },
     {
       name: "twitter:title",
-      content: "Uses",
+      content: "Things I Use Day to Day",
     },
     {
       name: "twitter:description",
-      content: "Jan Lavička's personal website. I'm a creator, full-stack software developer, and indie hacker.",
+      content: "A look at Jan Lavička’s everyday setup and the tools he uses day to day.",
     },
     {
       name: "twitter:image",
@@ -109,271 +109,194 @@ export function meta() {
 export default function Page() {
   return (
     <PageContext.Provider value={{ fileName: "src/routes/uses.tsx", isError: false }}>
-      <Layout>
-        <div className="space-y-6 md:space-y-8">
-          <h1 className="text-2xl font-bold md:text-3xl">Uses</h1>
+      <Layout className="flex-col space-y-6 md:space-y-8">
+        <h1 className="text-2xl font-bold md:text-3xl">Uses</h1>
 
-          <div className="mb-8">
-            <Text>
-              <p>
-                If is someone intrested in my setup, and what tools I use, here is a list organized by type of tool/app
-                in my toolbelt.
-              </p>
-            </Text>
-          </div>
+        <Text>
+          <p>These are the things I use day to day.</p>
+        </Text>
 
-          <h2 className="text-lg font-bold text-neutral-900">Desktop Apps</h2>
+        <section>
+          <h2 className="mb-2 text-lg font-bold">Desktop Apps</h2>
+          <ul>
+            <Item
+              href="https://www.google.com/chrome/?ref=janlavicka.com"
+              title="Google Chrome"
+              description="Browsing and debugging websites"
+              icon="/images/uses/chrome.png"
+            />
+            <Item
+              href="https://code.visualstudio.com/?ref=janlavicka.com"
+              title="Visual Studio Code"
+              description="My everyday code editor"
+              icon="/images/uses/visual-studio-code.png"
+            />
+            <Item
+              href="https://www.postman.com/?ref=janlavicka.com"
+              title="Postman"
+              description="Designing and testing APIs"
+              icon="/images/uses/postman.png"
+            />
+            <Item
+              href="https://tableplus.com/?ref=janlavicka.com"
+              title="TablePlus"
+              description="Working with Postgres, MySQL and SQLite"
+              icon="/images/uses/tableplus.png"
+            />
+            <Item
+              href="https://filezilla-project.org/?ref=janlavicka.com"
+              title="FileZilla"
+              description="FTP transfers"
+              icon="/images/uses/filezilla.png"
+            />
+            <Item
+              href="https://hyper.is/?ref=janlavicka.com"
+              title="Hyper"
+              description={
+                <>
+                  Terminal emulator with{" "}
+                  <a className="relative" href="https://github.com/wesbos/hyperterm-cobalt2-theme?ref=janlavicka.com">
+                    Cobalt2 theme
+                  </a>
+                </>
+              }
+              icon="/images/uses/hyper.png"
+            />
+            <Item
+              href="https://www.loom.com/?ref=janlavicka.com"
+              title="Loom"
+              description="Recording demos and bugs"
+              icon="/images/uses/loom.png"
+            />
+            <Item
+              href="https://slack.com/?ref=janlavicka.com"
+              title="Slack"
+              description="Team chat"
+              icon="/images/uses/slack.png"
+            />
+            <Item
+              href="https://ollama.com/?ref=janlavicka.com"
+              title="Ollama"
+              description="Running language models locally"
+              icon="/images/uses/ollama.png"
+            />
+            <Item
+              href="https://www.sublimetext.com/3?ref=janlavicka.com"
+              title="Sublime Text 3"
+              description={
+                <>
+                  Fast text editor with{" "}
+                  <a className="relative" href="https://github.com/wesbos/cobalt2?ref=janlavicka.com">
+                    Cobalt2 theme
+                  </a>
+                </>
+              }
+              icon="/images/uses/sublime-text.png"
+            />
+            <Item
+              href="https://cyberduck.io/?ref=janlavicka.com"
+              title="Cyberduck"
+              description="FTP, SFTP and cloud storage"
+              icon="/images/uses/cyberduck.png"
+            />
+          </ul>
+        </section>
 
-          <List>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://www.google.com/chrome/"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Google Chrome
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://code.visualstudio.com"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Visual Studio Code
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a href="https://www.postman.com" className="font-bold underline text-neutral-900 hover:text-blue-500">
-                  Postman
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a href="https://tableplus.com" className="font-bold underline text-neutral-900 hover:text-blue-500">
-                  TablePlus
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://filezilla-project.org"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  FileZilla
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a href="https://hyper.is" className="font-bold underline text-neutral-900 hover:text-blue-500">
-                  Hyper
-                </a>{" "}
-                with{" "}
-                <a
-                  href="https://github.com/wesbos/hyperterm-cobalt2-theme"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Cobalt2 theme
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a href="https://www.loom.com" className="font-bold underline text-neutral-900 hover:text-blue-500">
-                  Loom
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a href="https://slack.com" className="font-bold underline text-neutral-900 hover:text-blue-500">
-                  Slack
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a href="https://ollama.com" className="font-bold underline text-neutral-900 hover:text-blue-500">
-                  Ollama
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a href="https://slack.com" className="font-bold underline text-neutral-900 hover:text-blue-500">
-                  Sublime Text 3
-                </a>{" "}
-                with{" "}
-                <a
-                  href="https://github.com/wesbos/cobalt2"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Cobalt2 theme
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a href="https://cyberduck.io" className="font-bold underline text-neutral-900 hover:text-blue-500">
-                  Cyberduck
-                </a>
-              </p>
-            </Item>
-          </List>
+        <section>
+          <h2 className="mb-2 text-lg font-bold">Terminal Tools</h2>
+          <ul>
+            <Item
+              href="https://brew.sh/?ref=janlavicka.com"
+              title="Homebrew"
+              description="Installing packages on macOS"
+              icon="/images/uses/homebrew.png"
+            />
+            <Item
+              href="https://github.com/nvm-sh/nvm?ref=janlavicka.com"
+              title="NVM"
+              description="Switching Node.js versions"
+              icon="/images/uses/nvm.png"
+            />
+            <Item
+              href="https://www.anthropic.com/claude-code?ref=janlavicka.com"
+              title="Claude Code"
+              description="Coding assistant in the terminal"
+              icon="/images/uses/claude-code.png"
+            />
+          </ul>
+        </section>
 
-          <h2 className="text-lg font-bold text-neutral-900">Terminal Tools</h2>
-
-          <List>
-            <Item>
-              <p className="leading-normal">
-                <a href="https://brew.sh" className="font-bold underline text-neutral-900 hover:text-blue-500">
-                  Homebrew
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://github.com/nvm-sh/nvm"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  NVM
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://www.anthropic.com/claude-code"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Cloude Code
-                </a>
-              </p>
-            </Item>
-          </List>
-
-          <h2 className="text-lg font-bold text-neutral-900">Visual Studio Code Extensions</h2>
-
-          <List>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://marketplace.visualstudio.com/items?itemName=wesbos.theme-cobalt2"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Cobalt2 Theme Official
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://marketplace.visualstudio.com/items?itemName=GitHub.copilot"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  GitHub Copilot
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://marketplace.visualstudio.com/items?itemName=wix.vscode-import-cost"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Import Cost
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://marketplace.visualstudio.com/items?itemName=emmanuelbeziat.vscode-great-icons"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  VSCode Great Icons
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Prettier - Code Formatter
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Tailwind CSS IntelliSense
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://marketplace.visualstudio.com/items?itemName=heybourn.headwind"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Headwind
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://marketplace.visualstudio.com/items?itemName=steoates.autoimport"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Auto Import
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://marketplace.visualstudio.com/items?itemName=eg2.vscode-npm-script"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  NPM
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://marketplace.visualstudio.com/items?itemName=mhutchie.git-graph"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  Git Graph
-                </a>
-              </p>
-            </Item>
-            <Item>
-              <p className="leading-normal">
-                <a
-                  href="https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens"
-                  className="font-bold underline text-neutral-900 hover:text-blue-500"
-                >
-                  GitLens — Git Supercharged
-                </a>
-              </p>
-            </Item>
-          </List>
-        </div>
+        <section>
+          <h2 className="mb-2 text-lg font-bold">Visual Studio Code Extensions</h2>
+          <ul>
+            <Item
+              href="https://marketplace.visualstudio.com/items?itemName=wesbos.theme-cobalt2&ref=janlavicka.com"
+              title="Cobalt2"
+              description="Editor color theme"
+              icon="/images/extensions/theme-cobalt2.png"
+            />
+            <Item
+              href="https://marketplace.visualstudio.com/items?itemName=GitHub.copilot&ref=janlavicka.com"
+              title="GitHub Copilot"
+              description="Inline code completions"
+              icon="/images/extensions/copilot.png"
+            />
+            <Item
+              href="https://marketplace.visualstudio.com/items?itemName=wix.vscode-import-cost&ref=janlavicka.com"
+              title="Import Cost"
+              description="Bundle size of imported packages"
+              icon="/images/extensions/vscode-import-cost.png"
+            />
+            <Item
+              href="https://marketplace.visualstudio.com/items?itemName=emmanuelbeziat.vscode-great-icons&ref=janlavicka.com"
+              title="VSCode Great Icons"
+              description="File and folder icons"
+              icon="/images/extensions/vscode-great-icons.png"
+            />
+            <Item
+              href="https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode&ref=janlavicka.com"
+              title="Prettier"
+              description="Formatting code on save"
+              icon="/images/extensions/prettier-vscode.png"
+            />
+            <Item
+              href="https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss&ref=janlavicka.com"
+              title="Tailwind CSS IntelliSense"
+              description="Class name autocomplete and linting"
+              icon="/images/extensions/vscode-tailwindcss.png"
+            />
+            <Item
+              href="https://marketplace.visualstudio.com/items?itemName=heybourn.headwind&ref=janlavicka.com"
+              title="Headwind"
+              description="Sorting Tailwind classes"
+              icon="/images/extensions/headwind.png"
+            />
+            <Item
+              href="https://marketplace.visualstudio.com/items?itemName=steoates.autoimport&ref=janlavicka.com"
+              title="Auto Import"
+              description="Importing missing modules"
+              icon="/images/extensions/autoimport.png"
+            />
+            <Item
+              href="https://marketplace.visualstudio.com/items?itemName=eg2.vscode-npm-script&ref=janlavicka.com"
+              title="NPM"
+              description="Running npm scripts"
+              icon="/images/extensions/vscode-npm-script.png"
+            />
+            <Item
+              href="https://marketplace.visualstudio.com/items?itemName=mhutchie.git-graph&ref=janlavicka.com"
+              title="Git Graph"
+              description="Visualizing branches and commits"
+              icon="/images/extensions/git-graph.png"
+            />
+            <Item
+              href="https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens&ref=janlavicka.com"
+              title="GitLens"
+              description="Git blame and file history"
+              icon="/images/extensions/gitlens.png"
+            />
+          </ul>
+        </section>
       </Layout>
     </PageContext.Provider>
   );

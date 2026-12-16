@@ -1,6 +1,6 @@
-import { Link } from "react-router";
 import type { BreadcrumbList, WithContext } from "schema-dts";
-import { Item, Layout, List } from "@/components";
+import { RiFileTextLine } from "react-icons/ri";
+import { Item, Layout, Text } from "@/components";
 import { PageContext } from "@/contexts";
 import { Post } from "@/models/post.server";
 import { jsonLd } from "@/utils";
@@ -40,7 +40,8 @@ export function meta() {
     },
     {
       name: "description",
-      content: "Jan Lavička's personal website. I'm a creator, full-stack software developer, and indie hacker.",
+      content:
+        "Jan Lavička’s personal blog, where he shares what he’s working on, what he’s learning and what he’d do differently next time.",
     },
 
     // Open Graph
@@ -66,7 +67,8 @@ export function meta() {
     },
     {
       property: "og:description",
-      content: "Jan Lavička's personal website. I'm a creator, full-stack software developer, and indie hacker.",
+      content:
+        "Jan Lavička’s personal blog, where he shares what he’s working on, what he’s learning and what he’d do differently next time.",
     },
     {
       property: "og:image",
@@ -88,7 +90,8 @@ export function meta() {
     },
     {
       name: "twitter:description",
-      content: "Jan Lavička's personal website. I'm a creator, full-stack software developer, and indie hacker.",
+      content:
+        "Jan Lavička’s personal blog, where he shares what he’s working on, what he’s learning and what he’d do differently next time.",
     },
     {
       name: "twitter:image",
@@ -109,23 +112,22 @@ export async function loader() {
 export default function Page({ loaderData }: Route.ComponentProps) {
   return (
     <PageContext.Provider value={{ fileName: "src/routes/blog.tsx", isError: false }}>
-      <Layout>
-        <div className="space-y-6 md:space-y-8">
-          <h1 className="text-2xl font-bold md:text-3xl">Blog</h1>
-
-          <List>
-            {loaderData.posts.map((post) => (
-              <Item key={post.slug}>
-                <p className="leading-normal">
-                  <Link to={`/blog/${post.slug}`} className="font-bold underline text-neutral-900 hover:text-blue-500">
-                    {post.title}
-                  </Link>
-                </p>
-                <p className="leading-normal">{post.description}</p>
-              </Item>
-            ))}
-          </List>
-        </div>
+      <Layout className="flex-col space-y-6 md:space-y-8">
+        <h1 className="text-2xl font-bold md:text-3xl">Blog</h1>
+        <Text>
+          <p>I write about what I’m working on and what I learn along the way.</p>
+        </Text>
+        <ul>
+          {loaderData.posts.map((post) => (
+            <Item
+              key={post.slug}
+              href={`/blog/${post.slug}`}
+              title={post.title}
+              icon={<RiFileTextLine className="text-neutral-500" />}
+              year={post.created.slice(0, 4)}
+            />
+          ))}
+        </ul>
       </Layout>
     </PageContext.Provider>
   );
