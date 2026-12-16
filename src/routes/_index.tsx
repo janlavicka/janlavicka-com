@@ -7,6 +7,7 @@ import {
   RiProductHuntLine,
   RiTwitterXLine,
 } from "react-icons/ri";
+import { Link } from "react-router";
 import type { Person, WithContext } from "schema-dts";
 import { Layout } from "@/components";
 import { PageContext } from "@/contexts";
@@ -41,11 +42,12 @@ export function meta() {
       content: "index, follow",
     },
     {
-      title: "Jan Lavička",
+      title: "Full-Stack Developer and Indie Hacker • Jan Lavička",
     },
     {
       name: "description",
-      content: "Jan Lavička's personal website. I'm a creator, full-stack software developer, and indie hacker.",
+      content:
+        "Jan Lavička builds web apps and writes about running them. Explore his side projects, developer tools, and guides to self-hosting and npm updates.",
     },
 
     // Open Graph
@@ -67,11 +69,12 @@ export function meta() {
     },
     {
       property: "og:title",
-      content: "Jan Lavička",
+      content: "Full-Stack Developer and Indie Hacker • Jan Lavička",
     },
     {
       property: "og:description",
-      content: "Jan Lavička's personal website. I'm a creator, full-stack software developer, and indie hacker.",
+      content:
+        "Jan Lavička builds web apps and writes about running them. Explore his side projects, developer tools, and guides to self-hosting and npm updates.",
     },
     {
       property: "og:image",
@@ -89,11 +92,12 @@ export function meta() {
     },
     {
       name: "twitter:title",
-      content: "Jan Lavička",
+      content: "Full-Stack Developer and Indie Hacker • Jan Lavička",
     },
     {
       name: "twitter:description",
-      content: "Jan Lavička's personal website. I'm a creator, full-stack software developer, and indie hacker.",
+      content:
+        "Jan Lavička builds web apps and writes about running them. Explore his side projects, developer tools, and guides to self-hosting and npm updates.",
     },
     {
       name: "twitter:image",
@@ -109,42 +113,66 @@ export default function Page() {
   return (
     <PageContext.Provider value={{ fileName: "src/routes/_index.tsx", isError: false }}>
       <Layout className="items-center justify-center">
-        <div className="flex items-center flex-col">
-          <img src="/images/me.jpg" alt="jan Lavička" loading="lazy" className="rounded-full w-30 mb-4" />
+        <div className="flex flex-col items-center text-center">
+          <img src="/images/me.jpg" alt="" width="96" height="96" className="mb-5 rounded-full" />
 
           <h1 className="text-3xl font-extrabold md:text-4xl">Jan Lavička</h1>
 
-          <h2 className="text-lg text-gray-500 text-center text-balance mt-1">
-            Creator&nbsp;✨ Full&#8209;Stack&nbsp;Software&nbsp;Developer&nbsp;🛠️ Indie&nbsp;Hacker&nbsp;💡
-          </h2>
+          <p className="prose mt-3.5 max-w-[450px] text-lg text-balance text-neutral-600">
+            I’m a full-stack developer. I build <Link to="/projects">web apps</Link> and <Link to="/blog">write</Link>{" "}
+            about how I keep them running.
+          </p>
 
-          <div className="flex gap-2 mt-2">
-            <a href="mailto:info@janlavicka.com" title="Email">
-              <RiMailLine className="w-6 h-6 transition duration-200 text-neutral-700 hover:text-blue-500" />
+          <div className="mt-4.5 flex flex-wrap justify-center text-neutral-600">
+            <a
+              href="mailto:info@janlavicka.com"
+              title="Email"
+              className="grid h-11 w-10 place-items-center rounded-lg hover:bg-neutral-100 hover:text-neutral-900"
+            >
+              <RiMailLine className="size-5" />
             </a>
-
-            <a href="https://twitter.com/janlavicka" title="Twitter">
-              <RiTwitterXLine className="w-6 h-6 transition duration-200 text-neutral-700 hover:text-blue-500" />
+            <a
+              href="https://github.com/janlavicka"
+              title="GitHub"
+              className="grid h-11 w-10 place-items-center rounded-lg hover:bg-neutral-100 hover:text-neutral-900"
+            >
+              <RiGithubLine className="size-5" />
             </a>
-
-            <a href="https://mastodon.world/@janlavicka" rel="me" title="Mastodon">
-              <RiMastodonLine className="w-6 h-6 transition duration-200 text-neutral-700 hover:text-blue-500" />
+            <a
+              href="https://www.linkedin.com/in/janlavicka/"
+              title="LinkedIn"
+              className="grid h-11 w-10 place-items-center rounded-lg hover:bg-neutral-100 hover:text-neutral-900"
+            >
+              <RiLinkedinBoxLine className="size-5" />
             </a>
-
-            <a href="https://producthunt.com/@janlavicka" title="Product Hunt">
-              <RiProductHuntLine className="w-6 h-6 transition duration-200 text-neutral-700 hover:text-blue-500" />
+            <a
+              href="https://twitter.com/janlavicka"
+              title="X"
+              className="grid h-11 w-10 place-items-center rounded-lg hover:bg-neutral-100 hover:text-neutral-900"
+            >
+              <RiTwitterXLine className="size-5" />
             </a>
-
-            <a href="https://bsky.app/profile/janlavicka.com" title="Bluesky">
-              <RiBlueskyLine className="w-6 h-6 transition duration-200 text-neutral-700 hover:text-blue-500" />
+            <a
+              href="https://bsky.app/profile/janlavicka.com"
+              title="Bluesky"
+              className="grid h-11 w-10 place-items-center rounded-lg hover:bg-neutral-100 hover:text-neutral-900"
+            >
+              <RiBlueskyLine className="size-5" />
             </a>
-
-            <a href="https://github.com/janlavicka" title="GitHub">
-              <RiGithubLine className="w-6 h-6 transition duration-200 text-neutral-700 hover:text-blue-500" />
+            <a
+              href="https://mastodon.world/@janlavicka"
+              rel="me"
+              title="Mastodon"
+              className="grid h-11 w-10 place-items-center rounded-lg hover:bg-neutral-100 hover:text-neutral-900"
+            >
+              <RiMastodonLine className="size-5" />
             </a>
-
-            <a href="https://www.linkedin.com/in/janlavicka/" title="LinkedIn">
-              <RiLinkedinBoxLine className="w-6 h-6 transition duration-200 text-neutral-700 hover:text-blue-500" />
+            <a
+              href="https://producthunt.com/@janlavicka"
+              title="Product Hunt"
+              className="grid h-11 w-10 place-items-center rounded-lg hover:bg-neutral-100 hover:text-neutral-900"
+            >
+              <RiProductHuntLine className="size-5" />
             </a>
           </div>
         </div>
