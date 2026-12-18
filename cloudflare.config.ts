@@ -24,7 +24,7 @@ export default defineConfig({
     },
     exports: {
       ClapCounterDurableObject: exports.durableObject({
-        storage: "legacy-kv",
+        storage: "sqlite",
       }),
     },
   },
