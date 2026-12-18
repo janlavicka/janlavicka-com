@@ -129,17 +129,14 @@ export function meta(args: Route.MetaArgs) {
   ];
 }
 
-function clapCounter(env: Env, slug: string) {
-  return env.CLAP_COUNTER.getByName(`post:${slug}`);
-}
-
 export async function action(args: Route.ActionArgs) {
+  const cloudflare = args.context.get(cloudflareContext);
+
   invariant(args.params.slug);
+
   Post.findBySlug(args.params.slug);
 
-  const { env } = args.context.get(cloudflareContext);
-
-  const claps = await clapCounter(env, args.params.slug).increment();
+  const claps = await cloudflare.env.CLAP_COUNTER.getByName(`post:${args.params.slug}`).increment();
 
   return {
     claps,
@@ -147,13 +144,14 @@ export async function action(args: Route.ActionArgs) {
 }
 
 export async function loader(args: Route.LoaderArgs) {
+  const cloudflare = args.context.get(cloudflareContext);
+
   invariant(args.params.slug);
 
   try {
-    const { env } = args.context.get(cloudflareContext);
-
     const post = Post.findBySlug(args.params.slug);
-    const claps = await clapCounter(env, args.params.slug).getCount();
+
+    const claps = await cloudflare.env.CLAP_COUNTER.getByName(`post:${args.params.slug}`).getCount();
 
     return {
       post,
