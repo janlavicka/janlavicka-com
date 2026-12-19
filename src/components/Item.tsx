@@ -14,7 +14,7 @@ export function Item({ href, title, description, icon, year }: Props) {
     <li className="relative -mx-2.5 flex min-h-11 items-center gap-2.5 rounded-lg px-2.5 py-2 text-[15px] leading-snug hover:bg-neutral-50 focus-within:bg-neutral-50">
       <span
         aria-hidden
-        className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-md bg-white text-base shadow-xs ring-1 ring-black/10"
+        className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-md bg-white text-base shadow-sm ring-1 ring-black/10"
       >
         {typeof icon === "string" ? <img src={icon} width="24" height="24" alt="" /> : icon}
       </span>
