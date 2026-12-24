@@ -59,7 +59,7 @@
     "cf": "^1.0.0",
     "happy-dom": "^21.0.0",
     "lefthook": "^2.0.2",
-    "oxfmt": "^0.82.0",
+    "oxfmt": "^0.83.0",
     "oxlint": "^1.91.0",
     "tailwindcss": "^4.1.16",
     "typescript": "^7.0.0",
